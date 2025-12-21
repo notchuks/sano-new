@@ -9,12 +9,36 @@ declare type Gender = "Male" | "Female" | "Other";
 declare type Status = "pending" | "scheduled" | "cancelled";
 
 declare interface CreateUserParams {
-  name: string;
   email: string;
-  phone: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
 }
 declare interface User extends CreateUserParams {
-  $id: string;
+  id: string;
+  role: "Patient" | "Admin" | "Doctor";
+  dateOfBirth?: Date;
+  address?: string;
+  privacyConsent: boolean;
+  gender?: Gender | null;
+  occupation?: string;
+  emergencyContactName?: string;
+  emergencyContactPhone?: string;
+  hmoProvider?: string;
+  hmoNumber?: string;
+  allergies?: string[];
+  familyMedicalHistory?: string;
+  pastMedicalHistory?: string;
+  // currentMedication?: string;
+  identificationType?: string;
+  identificationNumber?: string;
+  identificationDocumentUrl?: string;
+  primaryPhysicianId?: string;
+  specialization?: string;
+  licenseNumber?: string;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 declare interface RegisterUserParams extends CreateUserParams {
